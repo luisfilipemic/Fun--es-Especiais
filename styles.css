@@ -1,0 +1,519 @@
+/* ==========================================================================
+   Tema: Beamer Metropolis (Paleta Acadêmica e Moderna)
+   Projeto: Soluções das EDOs por Séries - Funções Especiais
+   UFPA - Campus de Tucuruí
+   ========================================================================== */
+
+/* --- Variáveis Globais (Paleta Metropolis) --- */
+:root {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --tx: #23373b;            /* mDarkTeal - Texto e cor primária */
+  --mut: #5d6e71;           /* Cinza ardósia suave para textos secundários */
+  --ac: #23373b;            /* Cor de destaque primária */
+  --or: #eb811b;            /* mLightBrown / Accent Orange */
+  --or-soft: rgba(235, 129, 27, 0.08); /* Destaque laranja translúcido */
+  --or-glow: rgba(235, 129, 27, 0.2);
+  --soft: #f2f4f5;          /* Cinza claro para blocos conceituais */
+  --bd: #d3d9da;            /* Borda sutil */
+  --ht: #ffffff;
+
+  /* Sombras refinadas e suaves */
+  --shadow-subtle: 0 1px 3px rgba(35, 55, 59, 0.05);
+  --shadow-card: 0 3px 12px rgba(35, 55, 59, 0.06), 0 1px 3px rgba(35, 55, 59, 0.04);
+  --shadow-hover: 0 6px 18px rgba(35, 55, 59, 0.1);
+  --shadow-or: 0 2px 10px rgba(235, 129, 27, 0.12);
+
+  /* Dimensões */
+  --nav-height: 52px;
+}
+
+/* --- Reset e Tipografia Base --- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Cabeçalho Institucional --- */
+header {
+  background: var(--ac);
+  color: #fafafa;
+  padding: 42px 20px 34px;
+  text-align: center;
+  border-bottom: 4px solid var(--or);
+  box-shadow: var(--shadow-subtle);
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+header p {
+  margin: 3px 0;
+  opacity: 0.92;
+  font-size: 0.95rem;
+}
+
+header p:last-child {
+  font-size: 0.88rem;
+  opacity: 0.82;
+  margin-top: 6px;
+}
+
+/* --- Barra de Navegação Rápida (Sticky e Responsiva) --- */
+nav {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  z-index: 100;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  box-shadow: 0 2px 8px rgba(35, 55, 59, 0.04);
+}
+
+nav::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+nav a {
+  color: var(--tx);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 3px solid transparent;
+  flex-shrink: 0;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--or);
+  border-bottom-color: var(--or);
+  background-color: rgba(35, 55, 59, 0.04);
+}
+
+nav a.active {
+  color: var(--or);
+  border-bottom-color: var(--or);
+  background-color: var(--or-soft);
+}
+
+/* --- Conteúdo Principal e Layout --- */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 70px;
+}
+
+main a {
+  color: var(--tx);
+  text-decoration: underline;
+  text-decoration-color: var(--or);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+main a:hover {
+  color: var(--or);
+}
+
+/* --- Cartões de Seção (Metropolis Card) --- */
+section {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  padding: 0 24px 24px;
+  margin: 28px 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: 65px; /* Compensa a barra de navegação sticky */
+  transition: box-shadow 0.25s ease;
+}
+
+section:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* Cabeçalhos das Questões */
+h2 {
+  margin: 0 -24px 18px;
+  padding: 13px 24px;
+  background: var(--ac);
+  color: #fafafa;
+  font-size: 1.28rem;
+  font-weight: 600;
+  border-bottom: 3px solid var(--or);
+  letter-spacing: 0.01em;
+}
+
+h3 {
+  margin: 24px 0 8px;
+  font-size: 1.05rem;
+  color: var(--or);
+  font-weight: 600;
+}
+
+/* --- Blocos Semânticos de Conteúdo --- */
+
+/* Enunciado da Questão */
+.enun {
+  border-left: 4px solid var(--or);
+  background: rgba(242, 244, 245, 0.55);
+  padding: 12px 18px;
+  color: var(--tx);
+  margin-bottom: 16px;
+  border-radius: 0 4px 4px 0;
+  font-size: 1rem;
+}
+
+/* Enunciado Original em Imagem (Acordeão Expansível) */
+.orig-enun {
+  margin: -6px 0 18px;
+  border: 1px solid var(--bd);
+  border-radius: 4px;
+  background: #fafbfc;
+  font-size: 0.88rem;
+  overflow: hidden;
+}
+
+.orig-enun summary {
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--mut);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.orig-enun summary::-webkit-details-marker {
+  display: none;
+}
+
+.orig-enun summary::before {
+  content: "▶";
+  font-size: 0.72rem;
+  color: var(--or);
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.orig-enun[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.orig-enun summary:hover {
+  color: var(--or);
+  background-color: rgba(35, 55, 59, 0.03);
+}
+
+.orig-enun[open] summary {
+  border-bottom: 1px solid var(--bd);
+  background: #f1f3f4;
+  color: var(--ac);
+}
+
+.orig-enun-content {
+  padding: 14px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.orig-enun-content img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--bd);
+  border-radius: 3px;
+  box-shadow: var(--shadow-subtle);
+  display: inline-block;
+}
+
+/* Conceito Chave (Estilo Beamer Block) */
+.key {
+  background: var(--soft);
+  border: 1px solid var(--bd);
+  border-radius: 4px;
+  padding: 0 16px 12px;
+  margin: 18px 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+}
+
+.key b {
+  display: block;
+  background: var(--ac);
+  color: #fafafa;
+  padding: 6px 16px;
+  margin: 0 -16px 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-left: 4px solid var(--or);
+}
+
+/* Bloco de Resposta / Destaque Final */
+.res {
+  border: 2px solid var(--or);
+  background: #fffcf8;
+  border-radius: 6px;
+  padding: 12px 18px;
+  margin: 18px 0;
+  text-align: center;
+  font-weight: 500;
+  box-shadow: var(--shadow-or);
+}
+
+/* Sumário Estruturado */
+.sumario-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sumario-list > li {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.sumario-sublist {
+  list-style: none;
+  padding-left: 26px;
+  margin: 6px 0 10px;
+}
+
+.sumario-sublist li {
+  margin: 4px 0;
+}
+
+.sumario-sublist a {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  color: var(--tx);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.sumario-sublist a:hover {
+  color: var(--or);
+  background-color: var(--or-soft);
+}
+
+/* --- Renderização Matemática e SVGs --- */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 6px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+mjx-container[display="true"]::-webkit-scrollbar {
+  height: 4px;
+}
+
+mjx-container[display="true"]::-webkit-scrollbar-thumb {
+  background: var(--bd);
+  border-radius: 2px;
+}
+
+.svg-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 12px auto;
+}
+
+svg text {
+  fill: var(--tx);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+}
+
+svg .l {
+  stroke: var(--tx);
+  fill: none;
+}
+
+/* --- Botão Flutuante Voltar ao Topo --- */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  background: var(--ac);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(35, 55, 59, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 999;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--or);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(235, 129, 27, 0.35);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
+}
+
+.back-to-top svg {
+  margin: 0;
+  stroke: #ffffff;
+}
+
+/* --- Rodapé --- */
+footer {
+  text-align: center;
+  color: var(--mut);
+  font-size: 0.85rem;
+  padding: 24px 16px 36px;
+  border-top: 1px solid var(--bd);
+  background: var(--bg);
+}
+
+/* --- Design Responsivo Avançado (Media Queries) --- */
+@media (max-width: 768px) {
+  header {
+    padding: 32px 16px 26px;
+  }
+
+  header h1 {
+    font-size: 1.65rem;
+  }
+
+  nav {
+    justify-content: flex-start;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  nav a {
+    padding: 7px 12px;
+    font-size: 0.85rem;
+  }
+
+  main {
+    padding: 16px 12px 50px;
+  }
+
+  section {
+    padding: 0 16px 18px;
+    margin: 20px 0;
+    border-radius: 5px;
+  }
+
+  h2 {
+    margin: 0 -16px 14px;
+    padding: 10px 16px;
+    font-size: 1.15rem;
+  }
+
+  .enun {
+    padding: 10px 14px;
+  }
+
+  .key {
+    padding: 0 12px 10px;
+  }
+
+  .key b {
+    margin: 0 -12px 8px;
+    padding: 5px 12px;
+  }
+
+  .res {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+
+  .back-to-top {
+    bottom: 18px;
+    right: 18px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.45rem;
+  }
+
+  header p {
+    font-size: 0.88rem;
+  }
+
+  main {
+    padding: 12px 8px 40px;
+  }
+
+  section {
+    padding: 0 12px 16px;
+    margin: 16px 0;
+  }
+
+  h2 {
+    margin: 0 -12px 12px;
+    padding: 10px 12px;
+    font-size: 1.08rem;
+  }
+}
+
